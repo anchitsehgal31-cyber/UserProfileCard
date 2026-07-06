@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Profile Card Generator</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <main class="page-shell">
+        <section class="hero-panel" aria-labelledby="page-title">
+            <div class="ribbon">USER PROFILE CARD GENERATOR</div>
+            <div class="hero-grid">
+                <section class="form-panel" aria-label="Profile form">
+                    <div class="panel-header">
+                        <span class="eyebrow">Python Backend</span>
+                        <h1 id="page-title">Create a Profile Card</h1>
+                        <p>Submit a name, short bio, and image URL. Flask stores each profile and returns the card instantly.</p>
+                    </div>
+
+                    <form id="profile-form" novalidate>
+                        <input type="hidden" id="profile-id">
+
+                        <div class="field-group">
+                            <label for="name">Name</label>
+                            <input id="name" name="name" type="text" maxlength="80" placeholder="Alex Johnson" autocomplete="name" required>
+                            <small class="error-message" data-error-for="name"></small>
+                        </div>
+
+                        <div class="field-group">
+                            <label for="bio">Bio</label>
+                            <textarea id="bio" name="bio" maxlength="280" rows="5" placeholder="A third-year student passionate about web development and artificial intelligence." required></textarea>
+                            <small class="error-message" data-error-for="bio"></small>
+                        </div>
+
+                        <div class="field-group">
+                            <label for="image_url">Image URL</label>
+                            <input id="image_url" name="image_url" type="url" maxlength="500" placeholder="https://example.com/alex-photo.jpg">
+                            <small class="error-message" data-error-for="image_url"></small>
+                        </div>
+
+                        <div class="form-actions">
+                            <button class="primary-button" type="submit" id="submit-button">Submit Profile</button>
+                            <button class="ghost-button" type="button" id="cancel-edit" hidden>Cancel Edit</button>
+                        </div>
+                    </form>
+                </section>
+
+                <section class="preview-panel" aria-label="Generated profile preview">
+                    <div class="process-strip">
+                        <span>POST request</span>
+                        <span>SQLite</span>
+                        <span>Fetch API</span>
+                    </div>
+                    <article class="profile-card featured-card" id="featured-card">
+                        <img id="preview-image" src="" alt="Profile preview">
+                        <div class="profile-content">
+                            <h2 id="preview-name">Your Name</h2>
+                            <p id="preview-bio">Your generated profile card will appear here after submission.</p>
+                        </div>
+                    </article>
+                </section>
+            </div>
+        </section>
+
+        <section class="profiles-section" aria-labelledby="profiles-heading">
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow">Stored Profiles</span>
+                    <h2 id="profiles-heading">Previously Submitted Profiles</h2>
+                </div>
+                <p id="profile-count">0 profiles</p>
+            </div>
+            <div id="status-message" class="status-message" role="status" aria-live="polite"></div>
+            <div id="profiles-list" class="profiles-list"></div>
+        </section>
+    </main>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
